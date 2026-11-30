@@ -4,10 +4,7 @@
 #
 # Scenario: an online shop has a few units of a product left.
 # Many customers (separate background processes) try to buy at
-# the same time. Each purchase is a read-check-write sequence:
-#     1. read stock   2. if stock > 0 take payment   3. write stock-1
-# Without coordination two customers can both read "1" and both
-# buy -> OVERSELLING and a wrong stock value.
+# the same time. 
 #
 # Modes:
 #   unsafe : no locking (shows the race condition)
@@ -119,9 +116,8 @@ report() {
     fi
 }
 
-# Runs when the script ends (normally or Ctrl+C): stop any customer
-# processes still running. The lock file is NOT deleted, because another
-# copy of the script might be using it at this moment.
+
+
 cleanup() {
     local running
     running=$(jobs -p)

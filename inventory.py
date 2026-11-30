@@ -24,6 +24,12 @@ def buy_item(i):
         stock-=1
     else: print('SOLD OUT')
 
+def customer(c,mode):
+    if mode.lower()=='safe': 
+        with lock:
+            buy_item(c)
+    else:buy_item(c)
+
 
 
 if len(sys.argv) != 4:
@@ -31,9 +37,8 @@ if len(sys.argv) != 4:
     sys.exit(1)
 
 customers, stock, mode = sys.argv[1], sys.argv[2], sys.argv[3]
-validate(customers,stock,mode)
 
-if validate:
+if validate(customers,stock,mode):
     stock=int(stock)
-    for i in range(int(customers)):
-        threading.Thread(target=buy_item, args=([i])).start()
+    for i in range(1,int(customers)+1):
+        threading.Thread(target=customer, args=(i,mode,)).start()        
