@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-import os
-import sys
-import re
-import threading
+import os, sys, re, threading, time
 
 MAX_CUSTOMERS=100
+lock=threading.Lock()
 
 def validate(c,s,m):
     if not re.fullmatch(r"[0-9]+", s) or 0>int(c)>MAX_CUSTOMERS: 
@@ -18,8 +16,15 @@ def validate(c,s,m):
         return False
     return True 
 
-def buy_item():
-    pass
+def buy_item(i):
+    global stock
+    if stock>0:
+        time.sleep(0.05)
+        print(f'#{i} Customer bought 1 item (stock was {stock})')
+        stock-=1
+    else: print('SOLD OUT')
+
+
 
 if len(sys.argv) != 4:
     print(f"Usage: {sys.argv[0]} <customers> <stock> <safe|unsafe>", file=sys.stderr)
@@ -27,3 +32,8 @@ if len(sys.argv) != 4:
 
 customers, stock, mode = sys.argv[1], sys.argv[2], sys.argv[3]
 validate(customers,stock,mode)
+
+if validate:
+    stock=int(stock)
+    for i in range(int(customers)):
+        threading.Thread(target=buy_item, args=([i])).start()
